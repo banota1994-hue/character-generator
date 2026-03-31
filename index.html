@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Prompt Generator | رملة</title>
+    <style>
+        :root {
+            --primary: #5c4033; /* لون بني خشبي كلاسيكي */
+            --accent: #d4af37;  /* لون ذهبي */
+            --bg: #f9f7f2;      /* لون ورق قديم */
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 700px;
+            width: 100%;
+            border: 1px solid #eee;
+        }
+        h2 { text-align: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .field { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; font-size: 0.9em; }
+        input, select, textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .full-width { grid-column: span 2; }
+        button {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #3e2b22; }
+        #result-area {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-left: 5px solid var(--accent);
+            display: none;
+            position: relative;
+        }
+        #result-text { font-family: 'Courier New', Courier, monospace; font-size: 0.95em; white-space: pre-wrap; text-align: left; direction: ltr; }
+        .copy-btn {
+            background: var(--accent);
+            color: black;
+            font-size: 0.8em;
+            padding: 5px 10px;
+            float: left;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎨 محرر شخصيات "رملة" الفني</h2>
+    <p style="text-align: center; font-style: italic;">مزيج الرسم الزيتي والألوان المائية</p>
+
+    <div class="grid">
+        <div class="field">
+            <label>الحقبة الزمنية</label>
+            <input type="text" id="era" placeholder="مثلاً: العصر الأندلسي، القرن 19">
+        </div>
+        <div class="field">
+            <label>المود (الأجواء)</label>
+            <input type="text" id="mood" placeholder="متغطرس، حزين، غامض">
+        </div>
+        <div class="field">
+            <label>العين</label>
+            <input type="text" id="eyes" placeholder="اللون والنظرة">
+        </div>
+        <div class="field">
+            <label>الشعر</label>
+            <input type="text" id="hair" placeholder="الطول، الملمس، اللون">
+        </div>
+        <div class="field">
+            <label>الجسم والبشرة</label>
+            <input type="text" id="body" placeholder="البنية، الطول، الندوب">
+        </div>
+        <div class="field">
+            <label>المكان (الخلفية)</label>
+            <input type="text" id="location" placeholder="شرفة، سوق، مكتبة">
+        </div>
+        <div class="field full-width">
+            <label>الملابس والأقمشة</label>
+            <textarea id="outfit" rows="2" placeholder="نوع القماش (مخمل، حرير)، التطريز، الألوان"></textarea>
+        </div>
+    </div>
+
+    <button onclick="generatePrompt()">توليد الوصف الاحترافي 🚀</button>
+
+    <div id="result-area">
+        <button class="copy-btn" onclick="copyText()">Copy Prompt</button>
+        <div id="result-text"></div>
+    </div>
+</div>
+
+<script>
+    function generatePrompt() {
+        const era = document.getElementById('era').value;
+        const mood = document.getElementById('mood').value;
+        const eyes = document.getElementById('eyes').value;
+        const hair = document.getElementById('hair').value;
+        const body = document.getElementById('body').value;
+        const location = document.getElementById('location').value;
+        const outfit = document.getElementById('outfit').value;
+
+        // القالب الفني الثابت
+        const styleBase = "Artistic Style: A breathtaking mixed-media masterpiece. The character is rendered in rich, textured Oil Painting with visible brushstrokes and Chiaroscuro lighting, while the background dissolves into fluid, dreamy Watercolor washes with pigment blooms and soft edges.";
+        
+        const finalPrompt = `${styleBase}\n\n` +
+            `Subject: A character from the ${era} period. \n` +
+            `Features: Eyes are ${eyes}, hair is ${hair}. \n` +
+            `Physique: ${body}. \n` +
+            `Attire: Wearing ${outfit}, focusing on the realistic textures of the fabric suitable for the ${era} era. \n` +
+            `Environment: Set in ${location}. \n` +
+            `Atmosphere: The overall mood is ${mood}. \n` +
+            `Details: Cinematic lighting, historical accuracy, 8k resolution, painterly feel, elegant composition.`;
+
+        document.getElementById('result-text').innerText = finalPrompt;
+        document.getElementById('result-area').style.display = 'block';
+    }
+
+    function copyText() {
+        const text = document.getElementById('result-text').innerText;
+        navigator.clipboard.writeText(text);
+        alert("تم نسخ الوصف!");
+    }
+</script>
+
+</body>
+</html>
